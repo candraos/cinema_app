@@ -5,14 +5,15 @@ import { useTitle } from "../hooks/useTitle"
 export const MovieDetails = () => {
   const params = useParams();
   const [movie,setMovie] = useState({});
+  const api_key = import.meta.env.VITE_API_KEY;
   const image = movie.poster_path ?
-   `https://image.tmdb.org/t/p/original${movie.poster_path}?api_key=de6ea234408bf34abefc6f7b4a45770b` :
-   `https://image.tmdb.org/t/p/original${movie.backdrop_path}?api_key=de6ea234408bf34abefc6f7b4a45770b`;
+   `https://image.tmdb.org/t/p/original${movie.poster_path}?api_key=${api_key}` :
+   `https://image.tmdb.org/t/p/original${movie.backdrop_path}?api_key=${api_key}`;
 
 
   useEffect(()=> {
     async function fetchMovie(){
-      const response = await fetch(`https://api.themoviedb.org/3/movie/${params.id}?api_key=de6ea234408bf34abefc6f7b4a45770b`)
+      const response = await fetch(`https://api.themoviedb.org/3/movie/${params.id}?api_key=${api_key}`)
       const json = await response.json();
       setMovie(json);
     }
